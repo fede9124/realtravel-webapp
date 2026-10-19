@@ -16,7 +16,7 @@ import {
 import { use } from 'react'
 import { notFound } from 'next/navigation'
 import { Card } from '@/components/ui/Card'
-import { CreditFull } from '@/components/ui/PhotoCredit'
+import { CreditCompact } from '@/components/ui/PhotoCredit'
 import { creditoDeFoto, findLugar, LUGARES, RUTAS, routeCreatorComercio } from '@/lib/data'
 
 const PinMapView = dynamic(() => import('@/components/map/PinMapView'), {
@@ -325,18 +325,15 @@ export default function DemoLugarDetallePage({ params }: { params: Promise<{ id:
 
         {photoCredits.length > 0 && (
           <section aria-labelledby="heading-creditos" className="mt-14 pt-6 border-t" style={{ borderColor: 'var(--color-border)' }}>
-            <h2 id="heading-creditos" className="text-xs font-semibold uppercase tracking-widest mb-3"
-              style={{ color: 'var(--color-text-muted)', fontFamily: 'var(--font-family-heading)', letterSpacing: '0.1em' }}>
-              Créditos de las fotos
-            </h2>
-            <ol className="flex flex-col gap-1.5 text-xs leading-relaxed" style={{ color: 'var(--color-text-muted)' }}>
-              {photoCredits.map(({ n, credito }) => (
-                <li key={n}>
-                  <span className="font-semibold" style={{ color: 'var(--color-text-primary)', fontVariantNumeric: 'tabular-nums' }}>Foto {n}:</span>{' '}
-                  <CreditFull credito={credito} />
-                </li>
+            <p className="text-xs leading-relaxed" style={{ color: 'var(--color-text-muted)' }}>
+              <span id="heading-creditos" className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>Créditos de las fotos: </span>
+              {photoCredits.map(({ n, credito }, i) => (
+                <span key={n}>
+                  {i > 0 && ' · '}
+                  <span style={{ fontVariantNumeric: 'tabular-nums' }}>{n}.</span> <CreditCompact credito={credito} />
+                </span>
               ))}
-            </ol>
+            </p>
           </section>
         )}
       </div>

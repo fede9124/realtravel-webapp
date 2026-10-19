@@ -36,6 +36,18 @@ export function CreditFull({ credito, tone = 'dark' }: { credito: CreditoFoto; t
   )
 }
 
+export function CreditCompact({ credito }: { credito: CreditoFoto }) {
+  const strongStyle = { color: 'var(--color-text-primary)' }
+  return (
+    <span>
+      «<a href={credito.fuenteUrl} {...linkProps} className="hover:underline" style={strongStyle}>{credito.titulo}</a>»,{' '}
+      <a href={credito.autorUrl ?? credito.fuenteUrl} {...linkProps} className="font-medium hover:underline" style={strongStyle}>{credito.autor}</a>
+      {` (${credito.fuente}, `}
+      <a href={LICENCIAS[credito.licencia]} {...linkProps} className="hover:underline" style={strongStyle}>{credito.licencia}</a>)
+    </span>
+  )
+}
+
 export function CreditInfoButton({ credito, className = '' }: { credito: CreditoFoto; className?: string }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
