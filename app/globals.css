@@ -68,6 +68,11 @@
   button, a, [role="button"], [role="tab"] {
     cursor: pointer;
   }
+
+  @media print {
+    [data-print-hide] { display: none !important; }
+    #main-content { margin-left: 0 !important; padding-top: 0 !important; }
+  }
 }
 
 @layer components {

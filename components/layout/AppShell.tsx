@@ -88,6 +88,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile header */}
       {isMobile && (
         <header
+          data-print-hide
           className="fixed top-0 left-0 right-0 z-30 flex items-center justify-between"
           style={{
             height: `${MOBILE_HEADER_H}px`,

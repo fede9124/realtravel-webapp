@@ -6,6 +6,7 @@ import dynamic from 'next/dynamic'
 import { TransitionLink } from '@/components/ui/TransitionLink'
 import { RouteCard } from '@/components/ui/RouteCard'
 import { HeroGallery } from '@/components/ui/HeroGallery'
+import { AddToTripButton } from '@/components/ui/AddToTripButton'
 import { Tabs, type TabItem } from '@/components/ui/Tabs'
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
@@ -181,7 +182,8 @@ export default function DemoLugarDetallePage({ params }: { params: Promise<{ id:
       </HeroGallery>
 
       <div className="px-5 md:px-4 lg:px-6 py-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mx-auto" style={{ maxWidth: '1536px' }}>
+        <div className="mx-auto" style={{ maxWidth: '1536px' }}>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
           <div className="lg:col-span-2 flex flex-col gap-8">
             <div>
               <h1
@@ -256,6 +258,8 @@ export default function DemoLugarDetallePage({ params }: { params: Promise<{ id:
           <div className="lg:col-span-1">
             <div className="sticky top-6 rounded-2xl p-7 flex flex-col gap-5" style={{ background: 'var(--color-card)', boxShadow: 'var(--shadow-card)' }}>
               <h2 className="font-bold text-base" style={{ color: 'var(--color-text-primary)' }}>Acciones</h2>
+
+              <AddToTripButton stop={{ id: lugar.id, kind: 'lugar' }} />
 
               {directionsUrl && (
                 <a href={directionsUrl} target="_blank" rel="noopener noreferrer"
@@ -336,6 +340,7 @@ export default function DemoLugarDetallePage({ params }: { params: Promise<{ id:
             </p>
           </section>
         )}
+        </div>
       </div>
     </div>
   )

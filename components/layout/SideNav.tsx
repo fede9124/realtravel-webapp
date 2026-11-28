@@ -6,7 +6,7 @@ import { TransitionLink } from '@/components/ui/TransitionLink'
 import {
   Compass, MapTrifold, Globe, Heart,
   X, MapPin, Buildings, Path, User, PushPin,
-  House, Binoculars, Phone, CalendarBlank,
+  House, Binoculars, Phone, CalendarBlank, SuitcaseRolling,
 } from '@phosphor-icons/react'
 import type { Icon } from '@phosphor-icons/react'
 import { useAuth } from '@/hooks/useAuth'
@@ -34,6 +34,7 @@ const DEMO_NAV_ITEMS: NavItem[] = [
   { href: '/demo/mapa',      label: 'Mapa',       Icon: MapTrifold },
   { href: '/demo/servicios', label: 'Servicios',  Icon: Globe      },
   { href: '/demo/eventos',   label: 'Eventos',    Icon: CalendarBlank },
+  { href: '/demo/itinerario', label: 'Mi viaje',  Icon: SuitcaseRolling },
   { href: '/demo/contacto',  label: 'Contacto',   Icon: Phone      },
 ]
 
@@ -133,6 +134,7 @@ export function SideNav({
       </a>
 
       <aside
+        data-print-hide
         className="fixed left-0 top-0 h-screen flex flex-col border-r overflow-hidden"
         style={{
           width: `${sidebarWidth}px`,

@@ -2,11 +2,12 @@
 
 import dynamic from 'next/dynamic'
 import { use, useState } from 'react'
-import { notFound } from 'next/navigation'
+import { notFound, useRouter } from 'next/navigation'
+import { useItinerary } from '@/hooks/useItinerary'
 import Link from 'next/link'
 import Image from 'next/image'
 import { TransitionLink } from '@/components/ui/TransitionLink'
-import { ArrowLeft, Clock, Path, MapPin, Star, DoorOpen, Timer } from '@phosphor-icons/react'
+import { ArrowLeft, Clock, Path, MapPin, Star, DoorOpen, Timer, Check, SuitcaseRolling } from '@phosphor-icons/react'
 import { findRuta, findLugar, routeCreatorComercio } from '@/lib/data'
 
 const RouteMapView = dynamic(() => import('@/components/map/RouteMapView'), {
@@ -21,12 +22,22 @@ const RouteMapView = dynamic(() => import('@/components/map/RouteMapView'), {
 export default function DemoRutaPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params)
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null)
+  const trip = useItinerary('puerto-varas')
+  const router = useRouter()
 
   const ruta = findRuta(id)
   if (!ruta || ruta.destinoId !== 'puerto-varas') notFound()
 
   const stops = ruta.stops.map(findLugar).filter(Boolean) as NonNullable<ReturnType<typeof findLugar>>[]
   const creator = routeCreatorComercio(ruta.id)
+
+  const routeInTrip = stops.every(s => trip.dayOf(s.id) !== -1)
+
+  const rutaId = ruta.id
+  function startTripFromRoute() {
+    trip.addRouteAsDay(rutaId)
+    router.push('/demo/itinerario')
+  }
 
   function handleStopClick(idx: number) {
     setSelectedIdx(prev => prev === idx ? null : idx)
@@ -78,6 +89,20 @@ export default function DemoRutaPage({ params }: { params: Promise<{ id: string 
               <span style={{ fontWeight: 600 }}>Puerto Varas</span>
             )}
           </p>
+
+          {routeInTrip ? (
+            <Link href="/demo/itinerario"
+              className="mt-4 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold transition-opacity hover:opacity-80"
+              style={{ background: 'var(--color-crimson-light)', color: 'var(--color-crimson)', fontFamily: 'var(--font-family-heading)' }}>
+              <Check size={15} weight="bold" aria-hidden="true" /> Ya está en tu viaje · Ver viaje
+            </Link>
+          ) : (
+            <button onClick={startTripFromRoute}
+              className="mt-4 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold text-white transition-all active:scale-95"
+              style={{ background: 'var(--color-crimson)', fontFamily: 'var(--font-family-heading)' }}>
+              <SuitcaseRolling size={16} weight="bold" aria-hidden="true" /> Usar como base de mi viaje
+            </button>
+          )}
         </div>
 
         {/* Stops */}

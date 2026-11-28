@@ -5,6 +5,7 @@ import Image from 'next/image'
 import dynamic from 'next/dynamic'
 import { TransitionLink } from '@/components/ui/TransitionLink'
 import { ImageCarousel } from '@/components/ui/ImageCarousel'
+import { AddToTripButton } from '@/components/ui/AddToTripButton'
 import { Tabs } from '@/components/ui/Tabs'
 import { useState, useMemo, use } from 'react'
 import { notFound } from 'next/navigation'
@@ -290,6 +291,7 @@ export default function DemoServicioPage({ params }: { params: Promise<{ id: str
                   style={{ color: 'var(--color-text-muted)', fontFamily: 'var(--font-family-heading)', letterSpacing: '0.1em' }}>
                   Acciones
                 </p>
+                <AddToTripButton stop={{ id: comercio.id, kind: 'comercio' }} />
                 {directionsUrl && (
                   <a href={directionsUrl} target="_blank" rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-semibold transition-all active:scale-95 text-white"

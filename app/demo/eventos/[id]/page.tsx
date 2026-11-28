@@ -4,6 +4,7 @@ import Image from 'next/image'
 import dynamic from 'next/dynamic'
 import { TransitionLink } from '@/components/ui/TransitionLink'
 import { ImageCarousel } from '@/components/ui/ImageCarousel'
+import { AddToTripButton } from '@/components/ui/AddToTripButton'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import {
   ArrowLeft, ShareFat, MapPin, CalendarBlank, Clock, Ticket, NavigationArrow, User, Globe as GlobeIcon,
@@ -174,6 +175,7 @@ export default function DemoEventoDetallePage({ params }: { params: Promise<{ id
 
           {/* Sidebar */}
           <aside className="flex flex-col gap-4 lg:sticky lg:top-[88px] lg:self-start">
+            {evento.destinoId === 'puerto-varas' && <AddToTripButton stop={{ id: evento.id, kind: 'evento' }} />}
             {/* Map */}
             {evento.lat && evento.lng && (
               <div className="rounded-2xl overflow-hidden" style={{ height: '240px', border: '1px solid var(--color-border)' }}>
